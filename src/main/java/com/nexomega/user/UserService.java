@@ -1,6 +1,7 @@
 package com.nexomega.user;
 
 import com.nexomega.common.exception.DuplicateResourceException;
+import com.nexomega.common.exception.ResourceNotFoundException;
 import com.nexomega.dto.RegisterRequest;
 import lombok.RequiredArgsConstructor;
 import org.springframework.security.crypto.password.PasswordEncoder;
@@ -42,5 +43,14 @@ public class UserService {
         user.setUpdatedAt(now);
 
         return userRepository.save(user);
+    }
+
+    public User getUserById(Long id) {
+        return userRepository.findById(id)
+                .orElseThrow(() ->
+                        new ResourceNotFoundException(
+                                "User not found with ID: " + id
+                        )
+                );
     }
 }
